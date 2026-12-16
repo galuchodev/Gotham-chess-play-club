@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101319">
+  <title>Gotham Chess Play Club</title>
+  <link rel="icon" type="image/jpeg" href="assets/ui/pawn-icon.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <section id="titleScreen" class="title-screen">
+      <div class="title-menu-panel">
+        <img class="title-mark" src="assets/ui/pawn-icon.jpg" alt="Peão de xadrez">
+        <p class="eyebrow">GOTHAM • 64 CASAS • 5 VOZES</p>
+        <h1>Gotham Chess<br><span>Play Club</span></h1>
+        <p class="title-copy">Toda posição conta uma história.<br>Nem toda história aceita ser anotada.</p>
+        <div class="title-actions">
+          <button class="primary" data-action="new-game">Nova história</button>
+          <button data-action="continue">Continuar</button>
+          <button data-action="open-saves">Salvar / carregar</button>
+          <button data-action="open-settings">Configurações</button>
+        </div>
+        <p class="title-foot">Uma visual novel original de xadrez e mistério.</p>
+      </div>
+      <div class="title-roster" aria-label="Integrantes do clube">
+        <figure><img src="assets/portraits/levy/smile.png" alt="Levy Rozman sorrindo"><figcaption>Levy Rozman</figcaption></figure>
+        <figure><img src="assets/portraits/witty/warm-smile.png" alt="Witty Alien sorrindo"><figcaption>Witty Alien</figcaption></figure>
+        <figure><img src="assets/portraits/hikaru/smile.png" alt="Hikaru Nakamura sorrindo"><figcaption>Hikaru Nakamura</figcaption></figure>
+        <figure><img src="assets/portraits/alexandra/smile.png" alt="Alexandra Botez sorrindo"><figcaption>Alexandra Botez</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden" aria-live="polite">
+      <header class="topbar">
+        <div class="brand-small"><img class="brand-pawn" src="assets/ui/pawn-icon.jpg" alt=""> <span>GOTHAM CHESS</span></div>
+        <div class="chapter-label"><span id="chapterName">DIA 1 · O CONVITE</span><span id="chapterProgress"></span></div>
+        <div id="affectionDisplay" class="affection-display hidden" aria-live="polite"></div>
+        <nav class="quick-actions" aria-label="Menu do jogo">
+          <button title="Histórico" data-action="open-history">Histórico</button>
+          <button title="Arquivos secretos" data-action="open-archives">Arquivos</button>
+          <button title="Salvar" data-action="quick-save">Salvar</button>
+          <button title="Configurações" data-action="open-settings">⚙</button>
+          <button title="Menu principal" data-action="main-menu">Menu</button>
+        </nav>
+      </header>
+
+      <div id="sceneFrame" class="scene-frame">
+        <img id="sceneBackground" class="scene-background" alt="Cenário da cena">
+        <div id="sceneVeil" class="scene-veil"></div>
+        <div id="boardIllustration" class="illustration hidden" aria-label="Tabuleiro estático da apresentação"></div>
+        <div id="spriteRow" class="sprite-row"></div>
+        <div id="whisper" class="whisper hidden"></div>
+        <button id="sceneAdvance" class="scene-advance" data-action="advance" aria-label="Avançar diálogo">▼</button>
+      </div>
+
+      <section class="dialogue-panel">
+        <div class="nameplate"><span id="speakerName">Narrador</span><span id="speakerMood"></span></div>
+        <p id="dialogueText" class="dialogue-text"></p>
+        <div id="choiceList" class="choice-list hidden"></div>
+        <div id="openingForm" class="opening-form hidden">
+          <div id="notebookPreview" class="live-notebook-preview" aria-live="polite"></div>
+          <label for="openingInput">Qual abertura você preparou?</label>
+          <div class="input-row"><input id="openingInput" autocomplete="off" placeholder="Ex.: Defesa Caro-Kann, Gambito da Dama…"><button class="primary" data-action="submit-opening">Apresentar</button></div>
+          <p id="openingError" class="field-error hidden">Por favor, digite uma abertura, defesa ou gambito válido.</p>
+        </div>
+        <div class="dialogue-controls">
+          <span id="typeHint">Clique ou pressione Espaço para avançar · segure para acelerar</span>
+          <div><button data-action="toggle-skip" id="skipButton">Pular vistos</button><button data-action="advance" class="next-button">Continuar <b>↵</b></button></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="matchScreen" class="match-screen hidden">
+      <header class="topbar"><div class="brand-small"><img class="brand-pawn" src="assets/ui/pawn-icon.jpg" alt=""> <span>PARTIDA DE CLUBE</span></div><nav class="quick-actions" aria-label="Ações da partida"><button data-action="open-saves">Salvar / carregar</button><button data-action="leave-match">Voltar à história</button></nav></header>
+      <div class="match-layout">
+        <section class="board-card">
+          <div class="match-heading"><div><span class="eyebrow">DESAFIO</span><h2 id="opponentTitle">Hikaru Nakamura</h2></div><span id="matchStatus" class="match-status">Sua vez · Brancas</span></div>
+          <div id="chessBoard" class="chess-board" role="grid" aria-label="Tabuleiro de xadrez"></div>
+          <div class="board-legend"><span>Selecione uma peça e depois uma casa válida.</span><button data-action="flip-board">Girar tabuleiro</button></div>
+        </section>
+        <aside class="match-sidebar">
+          <div class="opponent-card"><img id="opponentPortrait" alt="Retrato do adversário"><div><b id="opponentMood">Concentrado</b><p id="opponentReaction">“Vamos ver o que você preparou.”</p></div></div>
+          <div class="move-card"><h3>Movimentos</h3><ol id="moveList" class="move-list"></ol></div>
+          <div class="match-buttons"><button data-action="resign">Abandonar partida</button><button data-action="offer-draw">Oferecer empate</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+      <div class="overlay-card"><button class="close-overlay" data-action="close-overlay" aria-label="Fechar">×</button><p class="eyebrow" id="overlayEyebrow">GOTHAM CHESS</p><h2 id="overlayTitle">Menu</h2><div id="overlayContent"></div></div>
+    </section>
+
+    <div id="transition" class="transition hidden" aria-hidden="true"><span>GOTHAM CHESS PLAY CLUB</span></div>
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+  <script src="vendor/chess-browser.js"></script>
+  <script src="assets/openings-data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
